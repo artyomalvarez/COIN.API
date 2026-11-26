@@ -1,0 +1,6 @@
+@COIN.API_HostAddress = http://localhost:5001
+
+GET {{COIN.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

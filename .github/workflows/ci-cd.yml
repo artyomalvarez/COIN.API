@@ -1,0 +1,58 @@
+name: CI/CD Build & Deploy API
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore COIN.API.slnx
+
+    - name: Build solution
+      run: dotnet build COIN.API.slnx --configuration Release --no-restore
+
+    - name: Run tests
+      run: dotnet test COIN.API.slnx --configuration Release --no-build --no-restore
+
+    - name: Publish Artifact
+      run: dotnet publish src/COIN.API/COIN.API.csproj -c Release -o ./publish
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: coin-api-drop
+        path: ./publish
+
+  # Despliegue en Azure Web App (se activa al mergear a main)
+  deploy-to-azure:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download Artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: coin-api-drop
+        path: ./publish
+
+    - name: Deploy to Azure WebApp
+      uses: azure/webapps-deploy@v3
+      with:
+        app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: ./publish

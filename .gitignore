@@ -1,0 +1,17 @@
+## Ignore Visual Studio / Rider / .NET artifacts
+bin/
+obj/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+## Publish outputs
+publish/
+dist/
+
+## Database / local secrets
+appsettings.Development.json
+*.db

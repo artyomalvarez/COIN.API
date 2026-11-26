@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/COIN.API/COIN.API.csproj" />
+  <Project Path="src/COIN.Domain/COIN.Domain.csproj" />
+  <Project Path="src\COIN.Application\COIN.Application.csproj" />
+  <Project Path="src\COIN.Infrastructure\COIN.Infrastructure.csproj" />
+  <Project Path="tests\COIN.Domain.Tests\COIN.Domain.Tests.csproj" />
+</Solution>
