@@ -40,21 +40,25 @@ En local, Swagger está disponible en `/swagger`.
 
 | Método | Ruta | Acción |
 |---|---|---|
-| POST | `/api/proyectos` | Crear proyecto, opcionalmente con tareas iniciales |
-| GET | `/api/proyectos` | Listar proyectos con porcentaje de avance |
-| GET | `/api/proyectos/{id}` | Consultar proyecto |
-| PUT | `/api/proyectos/{id}` | Editar proyecto |
-| DELETE | `/api/proyectos/{id}` | Eliminar proyecto si todas sus tareas están completadas |
-| GET | `/api/proyectos/{id}/tareas` | Listar y filtrar tareas de un proyecto |
-| POST | `/api/proyectos/{id}/tareas` | Crear tarea dentro del proyecto |
-| GET | `/api/tareas?estado=Pendiente&prioridad=Alta` | Filtrar tareas |
-| GET | `/api/tareas/vencidas` | Consultar vencidas no completadas |
-| GET | `/api/tareas/{id}` | Consultar tarea |
-| PUT | `/api/tareas/{id}` | Editar tarea |
-| PUT | `/api/tareas/{id}/estado` | Cambiar estado |
-| DELETE | `/api/tareas/{id}` | Eliminar tarea |
+| POST | `/api/v1/proyectos` | Crear proyecto, opcionalmente con tareas iniciales |
+| GET | `/api/v1/proyectos` | Listar proyectos con porcentaje de avance |
+| GET | `/api/v1/proyectos/{id}` | Consultar proyecto |
+| PUT | `/api/v1/proyectos/{id}` | Editar proyecto |
+| DELETE | `/api/v1/proyectos/{id}` | Eliminar proyecto si todas sus tareas están completadas |
+| GET | `/api/v1/proyectos/{id}/tareas` | Listar y filtrar tareas de un proyecto |
+| POST | `/api/v1/proyectos/{id}/tareas` | Crear tarea dentro del proyecto |
+| GET | `/api/v1/tareas?estado=Pendiente&prioridad=Alta` | Filtrar tareas |
+| GET | `/api/v1/tareas/vencidas` | Consultar vencidas no completadas |
+| GET | `/api/v1/tareas/{id}` | Consultar tarea |
+| PUT | `/api/v1/tareas/{id}` | Editar tarea |
+| PUT | `/api/v1/tareas/{id}/estado` | Cambiar estado |
+| DELETE | `/api/v1/tareas/{id}` | Eliminar tarea |
 
 Los valores de estado son `Pendiente`, `EnProgreso` y `Completada`; prioridad acepta `Baja`, `Media` y `Alta`. Para cambiar un estado, envía `{"estado":"EnProgreso"}`.
+
+## Pruebas
+
+Ejecuta todas las pruebas con `dotnet test COIN.API.slnx`. `COIN.Domain.UnitTests` y `COIN.Application.UnitTests` prueban la lógica de negocio sin base de datos. `COIN.Api.IntegrationTests` recorre las rutas HTTP, servicios y repositorios usando SQLite en memoria; son pruebas relacionales de integración, no una prueba contra una instancia PostgreSQL desplegada.
 
 ## Azure y GitHub Actions
 

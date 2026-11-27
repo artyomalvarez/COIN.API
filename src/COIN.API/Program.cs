@@ -41,3 +41,5 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
 }
 
 app.Run();
+
+public partial class Program { }

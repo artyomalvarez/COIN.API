@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace COIN.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/v1/proyectos")]
 public class ProyectosController : ControllerBase
 {
     private readonly ProyectoService _proyectoService;

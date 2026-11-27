@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\COIN.Domain\COIN.Domain.csproj" />
+    <ProjectReference Include="..\..\src\COIN.Application\COIN.Application.csproj" />
   </ItemGroup>
 
 </Project>

@@ -3,5 +3,7 @@
   <Project Path="src/COIN.Domain/COIN.Domain.csproj" />
   <Project Path="src\COIN.Application\COIN.Application.csproj" />
   <Project Path="src\COIN.Infrastructure\COIN.Infrastructure.csproj" />
-  <Project Path="tests\COIN.Domain.Tests\COIN.Domain.Tests.csproj" />
+  <Project Path="tests\COIN.Domain.UnitTests\COIN.Domain.UnitTests.csproj" />
+  <Project Path="tests\COIN.Application.UnitTests\COIN.Application.UnitTests.csproj" />
+  <Project Path="tests\COIN.Api.IntegrationTests\COIN.Api.IntegrationTests.csproj" />
 </Solution>

@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace COIN.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/v1/tareas")]
 public class TareasController : ControllerBase
 {
     private readonly TareaService _tareaService;
